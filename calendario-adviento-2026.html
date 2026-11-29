@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendario de adviento 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --noche: #0f1b2d;
+        --pino: #1f4d3f;
+        --ladrillo: #a63a33;
+        --farol: #f4b942;
+        --nieve: #f2f5f7;
+        --madera: #6b4a33;
+        --rojo: #c8202f;
+        --verde: #1f6b43;
+        --oro: #b8862b;
+        --titulo: "Fraunces", Georgia, serif;
+        --texto: "Nunito", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(#0b1730, #15294b 55%, #1d4062);
+        background-attachment: fixed;
+        color: var(--nieve);
+        font-family: var(--texto);
+        padding: 56px 16px 56px;
+        overflow-x: hidden;
+      }
+      header,
+      main {
+        position: relative;
+        z-index: 1;
+      }
+      header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 26px;
+      }
+      h1 {
+        font-family: var(--titulo);
+        font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3.4rem);
+        margin: 0 0 8px;
+        letter-spacing: -0.01em;
+        color: #fff;
+        text-shadow:
+          0 0 22px rgba(244, 185, 66, 0.55),
+          0 3px 0 var(--rojo);
+      }
+      h1 i {
+        font-style: normal;
+        display: block;
+        font-size: 0.7em;
+        margin-bottom: 4px;
+      }
+      #estado {
+        margin: 0;
+        opacity: 0.85;
+        font-size: 1.05rem;
+      }
+      .barra {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 14px;
+      }
+      .barra button {
+        font: 700 0.9rem var(--texto);
+        background: transparent;
+        color: var(--nieve);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-radius: 99px;
+        padding: 7px 16px;
+        cursor: pointer;
+      }
+      .barra button[aria-pressed="true"] {
+        background: var(--farol);
+        border-color: var(--farol);
+        color: var(--noche);
+      }
+
+      /* Nieve y luces */
+      #nieve {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .copo {
+        position: absolute;
+        top: -20px;
+        color: #fff;
+        opacity: 0.85;
+        animation: cae linear infinite;
+      }
+      @keyframes cae {
+        to {
+          transform: translate3d(var(--dx), 110vh, 0);
+        }
+      }
+      .luces {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 46px;
+        display: flex;
+        justify-content: space-around;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .luces::before {
+        content: "";
+        position: absolute;
+        left: -2%;
+        right: -2%;
+        top: 0;
+        height: 14px;
+        border-bottom: 3px solid #07101d;
+        border-radius: 0 0 50% 50%/0 0 14px 14px;
+      }
+      .luces b {
+        width: 12px;
+        height: 18px;
+        margin-top: 8px;
+        border-radius: 50% 50% 50% 50%/35% 35% 65% 65%;
+        animation: titila 1.6s ease-in-out infinite;
+      }
+      .luces b:nth-child(4n + 1) {
+        background: #ff4d5a;
+        color: #ff4d5a;
+      }
+      .luces b:nth-child(4n + 2) {
+        background: #ffd24d;
+        color: #ffd24d;
+        animation-delay: 0.4s;
+      }
+      .luces b:nth-child(4n + 3) {
+        background: #46d17f;
+        color: #46d17f;
+        animation-delay: 0.8s;
+      }
+      .luces b:nth-child(4n) {
+        background: #5aa9ff;
+        color: #5aa9ff;
+        animation-delay: 1.2s;
+      }
+      @keyframes titila {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 10px 3px currentColor;
+        }
+        50% {
+          opacity: 0.35;
+          box-shadow: 0 0 2px 0 currentColor;
+        }
+      }
+
+      /* Fachada */
+      #fachada {
+        position: relative;
+        max-width: 980px;
+        margin: 54px auto 0;
+        padding: 14px;
+        background: var(--pino);
+        border: 10px solid;
+        border-image: repeating-linear-gradient(
+            45deg,
+            #fff 0 10px,
+            var(--rojo) 10px 20px
+          )
+          10;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      #fachada::before {
+        content: "";
+        position: absolute;
+        left: -22px;
+        right: -22px;
+        top: -52px;
+        height: 44px;
+        border-radius: 30px 30px 6px 6px;
+        background:
+          radial-gradient(circle at 14px 100%, #fff 0 13px, transparent 14px) 0
+            100%/44px 22px repeat-x,
+          #e9eef3;
+        box-shadow: inset 0 -6px 0 #cfd8e0;
+      }
+      @media (max-width: 760px) {
+        #fachada {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        #fachada {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+          padding: 10px;
+        }
+      }
+
+      .cell {
+        all: unset;
+        box-sizing: border-box;
+        position: relative;
+        aspect-ratio: 3/4;
+        perspective: 800px;
+        cursor: pointer;
+        background: #173a30;
+        border-radius: 6px;
+      }
+      .cell::before {
+        content: "";
+        position: absolute;
+        left: 2%;
+        right: 2%;
+        top: -4px;
+        height: 10px;
+        background: #fff;
+        border-radius: 10px;
+        z-index: 3;
+        box-shadow: 0 2px 0 #cfd8e0;
+      }
+      .cell:focus-visible {
+        outline: 3px solid var(--farol);
+        outline-offset: 2px;
+      }
+      .sala {
+        position: absolute;
+        inset: 7%;
+        overflow: hidden;
+        border-radius: 4px 4px 0 0;
+        background: radial-gradient(circle at 50% 60%, #ffe2a0, #f4b942 70%);
+      }
+      .sala img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .sala .num {
+        position: absolute;
+        left: 6px;
+        bottom: 4px;
+        font: 800 1.3rem var(--titulo);
+        color: var(--noche);
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 6px;
+        padding: 0 7px;
+      }
+      .sala .vacio {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+      }
+
+      .hoja {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+        backface-visibility: hidden;
+        font: 800 clamp(1.3rem, 3.6vw, 2rem) var(--titulo);
+        color: var(--nieve);
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      /* Puerta */
+      .puerta .hoja {
+        inset: 7%;
+        transform-origin: left center;
+        border-radius: 4px 4px 0 0;
+        box-shadow: inset 0 0 0 4px rgba(255, 215, 120, 0.45);
+      }
+      .puerta .hoja::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 64%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -52%);
+        border-radius: 50%;
+        border: 7px solid #2f9a58;
+        background:
+          radial-gradient(circle at 18% 78%, #ff3b4a 0 4px, transparent 5px),
+          radial-gradient(circle at 82% 28%, #ff3b4a 0 4px, transparent 5px),
+          radial-gradient(circle at 50% 100%, #ff3b4a 0 5px, transparent 6px);
+      }
+      .hoja span {
+        position: relative;
+        z-index: 1;
+      }
+      .puerta .hoja::after {
+        content: "";
+        position: absolute;
+        right: 10%;
+        top: 55%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--farol);
+      }
+      /* Ventana: dos postigos */
+      .ventana .hoja {
+        top: 7%;
+        bottom: 7%;
+        width: 46.5%;
+        box-shadow: inset 0 0 0 4px rgba(255, 215, 120, 0.45);
+      }
+      .ventana .izq {
+        left: 7%;
+        transform-origin: left center;
+        border-radius: 4px 0 0 0;
+      }
+      .ventana .der {
+        right: 7%;
+        transform-origin: right center;
+        border-radius: 0 4px 0 0;
+      }
+      .ventana .izq span {
+        position: relative;
+        left: 100%;
+      }
+      .c0 .hoja {
+        background-color: var(--rojo);
+      }
+      .c1 .hoja {
+        background-color: var(--verde);
+      }
+      .c2 .hoja {
+        background-color: #a3741d;
+      }
+      .ventana .hoja {
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0 9px,
+          rgba(0, 0, 0, 0.14) 9px 11px
+        );
+      }
+
+      .abierta.puerta .hoja {
+        transform: rotateY(-118deg);
+      }
+      .abierta.ventana .izq {
+        transform: rotateY(-118deg);
+      }
+      .abierta.ventana .der {
+        transform: rotateY(118deg);
+      }
+
+      .cand {
+        position: absolute;
+        right: 9%;
+        top: 9%;
+        font-size: 0.9rem;
+        opacity: 0.9;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .bloq {
+        filter: saturate(0.55) brightness(0.8);
+      }
+      .hoy:not(.abierta) {
+        animation: brillo 1.8s ease-in-out infinite;
+      }
+      @keyframes brillo {
+        50% {
+          box-shadow:
+            0 0 0 3px var(--farol),
+            0 0 22px 4px rgba(244, 185, 66, 0.7);
+        }
+      }
+      .tiembla {
+        animation: tiembla 0.4s;
+      }
+      @keyframes tiembla {
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      #aviso {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 40px);
+        opacity: 0;
+        background: var(--nieve);
+        color: var(--noche);
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 99px;
+        transition: 0.3s;
+        pointer-events: none;
+        z-index: 20;
+      }
+      #aviso.on {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+
+      /* Ventana modal */
+      dialog {
+        border: 0;
+        padding: 0;
+        border-radius: 14px;
+        max-width: min(520px, 92vw);
+        width: 100%;
+        background: var(--nieve);
+        color: var(--noche);
+        overflow: hidden;
+      }
+      dialog::backdrop {
+        background: rgba(5, 10, 20, 0.75);
+      }
+      dialog {
+        border: 3px solid var(--rojo);
+      }
+      .cinta {
+        height: 12px;
+        background: repeating-linear-gradient(
+          45deg,
+          var(--rojo) 0 12px,
+          #fff 12px 24px
+        );
+      }
+      .cuerpo h2 {
+        color: var(--rojo);
+      }
+      dialog img {
+        display: block;
+        width: 100%;
+        max-height: 50vh;
+        object-fit: cover;
+        background: #ddd;
+      }
+      .ph {
+        height: 200px;
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+        background: linear-gradient(135deg, #ffe2a0, var(--farol));
+      }
+      .cuerpo {
+        padding: 18px 22px 22px;
+      }
+      .cuerpo h2 {
+        font: 800 1.5rem var(--titulo);
+        margin: 0 0 6px;
+      }
+      .cuerpo p {
+        margin: 0 0 16px;
+        line-height: 1.5;
+      }
+      .acciones {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font: 700 1rem var(--texto);
+        text-decoration: none;
+        border: 0;
+        border-radius: 99px;
+        padding: 10px 20px;
+        cursor: pointer;
+        background: var(--verde);
+        color: #fff;
+      }
+      .btn.sec {
+        background: #e3e7ea;
+        color: var(--noche);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hoja {
+          transition: none;
+        }
+        .hoy {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nieve" aria-hidden="true"></div>
+    <div class="luces" id="luces" aria-hidden="true"></div>
+    <header>
+      <h1><i>⭐</i>Calendario de adviento</h1>
+      <p id="estado"></p>
+      <div class="barra">
+   
+      </div>
+    </header>
+
+    <main
+      id="fachada"
+      aria-label="Calendario de adviento del 1 al 24 de diciembre de 2026"
+    ></main>
+    <div id="aviso" role="status"></div>
+
+    <dialog id="modal">
+      <div class="cinta"></div>
+      <div id="m-media"></div>
+      <div class="cuerpo">
+        <h2 id="m-titulo"></h2>
+        <p id="m-texto"></p>
+        <div class="acciones">
+          <a id="m-video" class="btn" target="_blank" rel="noopener"
+            >Ver el video en YouTube</a
+          >
+          <button class="btn sec" id="m-cerrar">Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      /* ============================================================
+   EDITA AQUÍ: una línea por día.
+   - imagen: ruta de tu imagen (por ejemplo "img/dia-01.jpg"). Si el archivo no existe se muestra un adorno.
+   - video:  enlace de YouTube. Si lo dejas vacío, el botón muestra "Video próximamente".
+   ============================================================ */
+      const DIAS = [
+        {
+          dia: 1,
+          titulo: "Día 1",
+          texto: "Los moteros y el 10 dollar",
+          imagen: "img/1.jpg",
+          video: "https://www.youtube.com/watch?v=cuyMAneJqms",
+        },
+        {
+          dia: 2,
+          titulo: "Día 2",
+          texto: "Mi embrujada y el damn fool",
+          imagen: "img/2.jpg",
+          video: "https://www.youtube.com/watch?v=C6GFb7FIB0Y&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=2&pp=iAQB8AUB",
+        },
+        {
+          dia: 3,
+          titulo: "Día 3",
+          texto: "El sueño y my tiro",
+          imagen: "img/3.jpg",
+          video: "https://www.youtube.com/watch?v=lZ4UmlFNdSI&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=3&pp=iAQB8AUB",
+        },
+        {
+          dia: 4,
+          titulo: "Día 4",
+          texto: "esa boquita y la historia de esta noche",
+          imagen: "img/4.jpg",
+          video: "https://www.youtube.com/watch?v=Q-YIAOUpCrg&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=4&pp=iAQB8AUB",
+        },
+        {
+          dia: 5,
+          titulo: "Día 5",
+          texto: "Educada ella y las hermanas",
+          imagen: "img/6.jpg",
+          video: "https://www.youtube.com/watch?v=8da1KdwgwFE&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=5&pp=iAQB8AUB",
+        },
+        {
+          dia: 6,
+          titulo: "Día 6",
+          texto: "Recien levanta y de note",
+          imagen: "img/7.jpg",
+          video: "https://www.youtube.com/watch?v=ZftZd0HUP9I&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=6&pp=iAQB8AUB",
+        },
+        {
+          dia: 7,
+          titulo: "Día 7",
+          texto: "Enmosa y el rey",
+          imagen: "img/8.jpg",
+          video: "https://www.youtube.com/watch?v=PyD6jeDBoDo&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=7&pp=iAQB8AUB",
+        },
+        {
+          dia: 8,
+          titulo: "Día 8",
+          texto: "la oculta y la mano derecha",
+          imagen: "img/9.jpg",
+          video: "https://www.youtube.com/watch?v=krWqyRlH23Y&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=8&pp=iAQB8AUB",
+        },
+        {
+          dia: 9,
+          titulo: "Día 9",
+          texto: "brava y sin ayuda",
+          imagen: "img/10.jpg",
+          video: "https://www.youtube.com/watch?v=0OlrtMfd_x8&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=10&pp=iAQB8AUB",
+        },
+        {
+          dia: 10,
+          titulo: "Día 10",
+          texto: "Esa boquita 2.0 y satisfecha",
+          imagen: "img/11.jpg",
+          video: "https://www.youtube.com/watch?v=YCxxWli-gkA&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=11&pp=iAQB8AUB",
+        },
+        {
+          dia: 11,
+          titulo: "Día 11",
+          texto: "Diva y el silence",
+          imagen: "img/12.jpg",
+          video: "https://www.youtube.com/watch?v=hz1kEIn8cXo&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=12&pp=iAQB8AUB",
+        },
+        {
+          dia: 12,
+          titulo: "Día 12",
+          texto: "Concentrada y esperando",
+          imagen: "img/13.jpg",
+          video: "https://www.youtube.com/watch?v=vZH8TyHUzRQ&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=13&pp=iAQB8AUB",
+        },
+        {
+          dia: 13,
+          titulo: "Día 13",
+          texto: "El sesi vivo",
+          imagen: "img/14.jpg",
+          video: "https://www.youtube.com/watch?v=77QGXmEHFlM&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=14&pp=iAQB8AUB0gcJCTcIAYcqIYzv",
+        },
+        {
+          dia: 14,
+          titulo: "Día 14",
+          texto: "La ultima salida con los amigos sera suficente?",
+          imagen: "img/5.jpeg",
+          video: "https://www.youtube.com/watch?v=Ryh_LrPz9wI&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=17&pp=iAQB8AUB",
+        },
+        {
+          dia: 15,
+          titulo: "Día 15",
+          texto: "mi esquizo y lafayeee",
+          imagen: "img/15.jpg",
+          video: "https://www.youtube.com/watch?v=JDL6R2KS3xg&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=18&pp=iAQB8AUB",
+        },
+        {
+          dia: 16,
+          titulo: "Día 16",
+          texto: "la bufanda y la historia boyeour",
+          imagen: "img/16.jpeg",
+          video: "https://www.youtube.com/watch?v=3l3GHsHYk3o&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=19&pp=iAQB8AUB",
+        },
+        {
+          dia: 17,
+          titulo: "Día 17",
+          texto: "Hambre patas arriba",
+          imagen: "img/17.jpg",
+          video: "https://www.youtube.com/watch?v=41qJIfzaqlM&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=20&pp=iAQB8AUB",
+        },
+        {
+          dia: 18,
+          titulo: "Día 18",
+          texto: "kawaii tan azul",
+          imagen: "img/18.jpg",
+          video: "https://www.youtube.com/watch?v=4ADYSLVwxvA&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=21&pp=iAQB8AUB",
+        },
+        {
+          dia: 19,
+          titulo: "Día 19",
+          texto: "ta brava 2.0 orgullo no es la palagra que busco",
+          imagen: "img/19.jpg",
+          video: "https://www.youtube.com/watch?v=PGx7Fx3KyYk&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=22&pp=iAQB8AUB",
+        },
+        {
+          dia: 20,
+          titulo: "Día 20",
+          texto: "huele a kk so much work todo",
+          imagen: "img/20.jpg",
+          video: "https://www.youtube.com/watch?v=vYbdQAeO0vo&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=23&pp=iAQB8AUB",
+        },
+        {
+          dia: 21,
+          titulo: "Día 21",
+          texto: "Mi gamer favorita y tomas jefferson is coming home",
+          imagen: "img/21.jpg",
+          video: "https://www.youtube.com/watch?v=gEXV60TZ144&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=24&pp=iAQB8AUB",
+        },
+        {
+          dia: 22,
+          titulo: "Día 22",
+          texto: "El gamer y el lago arriba del estado",
+          imagen: "img/22.jpg",
+          video: "https://www.youtube.com/watch?v=xAikd8ADvbc&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=26&pp=iAQB8AUB",
+        },
+        {
+          dia: 23,
+          titulo: "Día 23",
+          texto: "Recien levantaos again y el tarro",
+          imagen: "img/23.jpg",
+          video: "https://www.youtube.com/watch?v=NIJ2I7mxOE4&list=PLK1wqzZ8S6Rxh4Lird7421tcLNvtpD8uQ&index=27&pp=iAQB8AUB",
+        },
+        {
+          dia: 24,
+          titulo: "Día 24",
+          texto: "El pesca secaso carayo y surpise",
+          imagen: "img/25.jpg",
+          video: "",
+        },
+      ];
+      const ANIO = 2026; // año del calendario (diciembre)
+      const ORDEN = [
+        7, 19, 2, 14, 23, 10, 16, 4, 21, 12, 1, 18, 9, 24, 6, 15, 3, 20, 13, 22,
+        8, 11, 17, 5,
+      ]; // posición en la fachada
+      /* ============================================================ */
+
+      const ADORNOS = ["🎁", "🎄", "⭐", "🔔", "🦌", "☃️", "🍪", "🕯️"];
+      const $ = (s) => document.querySelector(s);
+      const fachada = $("#fachada"),
+        modal = $("#modal"),
+        aviso = $("#aviso");
+      let prueba = false,
+        abiertas = new Set();
+      const CLAVE = "adviento" + ANIO;
+
+      try {
+        abiertas = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]"));
+      } catch (e) {}
+      const guardar = () => {
+        try {
+          localStorage.setItem(CLAVE, JSON.stringify([...abiertas]));
+        } catch (e) {}
+      };
+
+      const hoy = () => new Date();
+      const disponible = (d) => prueba || hoy() >= new Date(ANIO, 11, d);
+      const esHoy = (d) => {
+        const h = hoy();
+        return (
+          h.getFullYear() === ANIO && h.getMonth() === 11 && h.getDate() === d
+        );
+      };
+
+      function avisar(t) {
+        aviso.textContent = t;
+        aviso.classList.add("on");
+        clearTimeout(avisar.t);
+        avisar.t = setTimeout(() => aviso.classList.remove("on"), 2200);
+      }
+
+      function construir() {
+        fachada.innerHTML = "";
+        ORDEN.forEach((d, i) => {
+          const info = DIAS.find((x) => x.dia === d);
+          const tipo = (i + Math.floor(i / 6)) % 2 ? "ventana" : "puerta"; // alterna puertas y ventanas
+          const b = document.createElement("button");
+          b.className = `cell ${tipo} c${d % 3}`;
+          b.dataset.dia = d;
+          b.innerHTML = `
+      <div class="sala"><div class="vacio">${ADORNOS[d % ADORNOS.length]}</div>
+        <img src="${info.imagen}" alt="" loading="lazy" onerror="this.remove()">
+        <span class="num">${d}</span></div>
+      <div class="hoja izq"><span>${d}</span></div>
+      ${tipo === "ventana" ? '<div class="hoja der"></div>' : ""}`;
+          b.addEventListener("click", () => pulsar(d, b));
+          fachada.appendChild(b);
+        });
+        actualizar();
+      }
+
+      function actualizar() {
+        document.querySelectorAll(".cell").forEach((c) => {
+          const d = +c.dataset.dia,
+            ok = disponible(d);
+          c.classList.toggle("bloq", !ok);
+          c.classList.toggle("hoy", ok && esHoy(d));
+          c.classList.toggle("abierta", ok && abiertas.has(d));
+          c.setAttribute(
+            "aria-label",
+            ok
+              ? `Día ${d}, ${abiertas.has(d) ? "abierto" : "disponible"}`
+              : `Día ${d}, se abre el ${d} de diciembre`,
+          );
+        });
+        const h = hoy(),
+          ini = new Date(ANIO, 11, 1);
+        $("#estado").textContent = prueba
+          ? "Modo prueba: todas las puertas están disponibles."
+          : h < ini
+            ? `Faltan ${Math.ceil((ini - h) / 864e5)} días para abrir la primera puerta.`
+            : h.getFullYear() === ANIO && h.getMonth() === 11
+              ? `Hoy es ${h.getDate()} de diciembre. Abre la puerta ${Math.min(h.getDate(), 24)}.`
+              : "El calendario ya está completo. Puedes volver a ver cualquier día.";
+      }
+
+      function pulsar(d, el) {
+        if (!disponible(d)) {
+          el.classList.remove("tiembla");
+          void el.offsetWidth;
+          el.classList.add("tiembla");
+          avisar(`Esta puerta se abre el ${d} de diciembre`);
+          return;
+        }
+        if (!abiertas.has(d)) {
+          abiertas.add(d);
+          guardar();
+          el.classList.add("abierta");
+          setTimeout(() => mostrar(d), 950);
+        } else mostrar(d);
+      }
+
+      function mostrar(d) {
+        const info = DIAS.find((x) => x.dia === d);
+        $("#m-titulo").textContent = info.titulo;
+        $("#m-texto").textContent = info.texto || "";
+        $("#m-texto").hidden = !info.texto;
+        const media = $("#m-media");
+        media.innerHTML = '<div class="ph">🎄</div>';
+        const img = new Image();
+        img.alt = info.titulo;
+        img.onload = () => {
+          media.innerHTML = "";
+          media.appendChild(img);
+        };
+        img.src = info.imagen;
+        const v = $("#m-video");
+        if (info.video) {
+          v.href = info.video;
+          v.textContent = "Ver el video en YouTube";
+          v.removeAttribute("aria-disabled");
+          v.style.display = "";
+        } else {
+          v.removeAttribute("href");
+          v.textContent = "Video próximamente";
+          v.setAttribute("aria-disabled", "true");
+          v.style.opacity = 0.55;
+          v.style.pointerEvents = "none";
+        }
+        if (info.video) {
+          v.style.opacity = 1;
+          v.style.pointerEvents = "";
+        }
+        modal.showModal();
+      }
+
+      $("#m-cerrar").onclick = () => modal.close();
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.close();
+      });
+      // $("#prueba").onclick = (e) => {
+      //   prueba = !prueba;
+      //   e.currentTarget.setAttribute("aria-pressed", prueba);
+      //   actualizar();
+      // };
+      const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("#luces").innerHTML = "<b></b>".repeat(
+        Math.max(10, Math.round(innerWidth / 48)),
+      );
+      if (!quieto) {
+        const n = innerWidth < 600 ? 28 : 55,
+          caja = $("#nieve");
+        for (let i = 0; i < n; i++) {
+          const c = document.createElement("span");
+          c.className = "copo";
+          c.textContent = i % 5 ? "•" : "❄";
+          c.style.cssText = `left:${Math.random() * 100}%;font-size:${6 + Math.random() * 14}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 16}s;--dx:${Math.random() * 80 - 40}px`;
+          caja.appendChild(c);
+        }
+      }
+      setInterval(actualizar, 60000); // si la página queda abierta, se actualiza sola al cambiar el día
+      construir();
+    </script>
+  </body>
+</html>
